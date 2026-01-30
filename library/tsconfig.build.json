@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.app.json",
+  "include": ["src/lib"],
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "Node",
+    "strict": true,
+    "jsx": "preserve",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "emitDeclarationOnly": true,
+    "outDir": "dist",
+    "composite": true,
+    "noEmit": false
+  },
+  "exclude": ["dist", "node_modules", "**/*.test.ts", "**/*.spec.ts"]
+}

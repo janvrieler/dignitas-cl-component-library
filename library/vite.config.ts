@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
 import tailwindcss from "@tailwindcss/vite";
+import { viteStaticCopy } from "vite-plugin-static-copy";
 
 const dirname =
   typeof __dirname !== "undefined"
@@ -14,7 +15,41 @@ const dirname =
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-  plugins: [vue(), tailwindcss()],
+  plugins: [
+    vue(),
+    tailwindcss(),
+    viteStaticCopy({
+      targets: [
+        {
+          src: "src/lib/theme.css",
+          dest: "",
+        },
+      ],
+    }),
+  ],
+  build: {
+    lib: {
+      entry: {
+        "": "./src/lib/index.ts",
+        button: "./src/lib/button",
+      },
+      name: "cl-component-lib",
+      fileName: (_, entryName) => `src/lib/${entryName}/index.js`,
+      formats: ["es"],
+    },
+
+    rollupOptions: {
+      external: ["vue"],
+      output: {
+        globals: {
+          vue: "Vue",
+        },
+        entryFileNames: "src/lib/[name]/index.js",
+        chunkFileNames: "chunks/[name]-[hash].js",
+        manualChunks: undefined, // This disables code splitting - all code is in the entry file
+      },
+    },
+  },
   resolve: {
     alias: {
       "@lib": path.resolve(__dirname, "./src/lib"),
@@ -73,4 +108,3 @@ export default defineConfig({
     ],
   },
 });
-
