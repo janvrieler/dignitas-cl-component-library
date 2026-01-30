@@ -1,1 +1,4 @@
 @import "tailwindcss";
+@import "@dignitas/continuous-components/theme.css";
+
+@source "../node_modules/@dignitas/continuous-components";
