@@ -1,4 +1,5 @@
 import type { Preview } from "@storybook/vue3-vite";
+import "../src/lib/theme.css";
 
 const preview: Preview = {
   parameters: {
