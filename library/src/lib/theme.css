@@ -18,6 +18,9 @@
   --color-secondary: #0f0769;
   --color-secondary-hover: #090440;
   --color-secondary-active: #070429;
+  --color-success: #1fc20a;
+  --color-success-hover: #189407;
+  --color-success-active: #116905;
 
   --text-base: 18px;
   --text-base--line-height: 26px;

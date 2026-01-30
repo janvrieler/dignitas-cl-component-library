@@ -15,7 +15,7 @@ import { computed } from "vue";
 const props = withDefaults(
   defineProps<{
     label: string;
-    buttonType?: "primary" | "secondary";
+    buttonType?: "primary" | "secondary" | "success";
     size?: "small" | "medium" | "large";
   }>(),
   { buttonType: "primary", size: "medium" },
@@ -32,9 +32,11 @@ const classes = computed(() => {
 const buttonTypeClasses = (): string => {
   switch (props.buttonType) {
     case "primary":
-      return "text-white bg-primary hover:bg-primary-hover active:bg-primary-active";
+      return "text-white bg-primary hover:bg-primary-hover active:bg-primary-active outline-primary";
     case "secondary":
-      return "text-white bg-secondary hover:bg-secondary-hover active:bg-secondary-active";
+      return "text-white bg-secondary hover:bg-secondary-hover active:bg-secondary-active outline-secondary";
+    case "success":
+      return "text-white bg-success hover:bg-success-hover active:bg-success-active outline-success";
   }
 };
 

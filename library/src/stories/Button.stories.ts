@@ -10,7 +10,10 @@ const meta = {
   tags: ["autodocs"],
   argTypes: {
     size: { control: "select", options: ["small", "medium", "large"] },
-    buttonType: { control: "select", options: ["primary", "secondary"] },
+    buttonType: {
+      control: "select",
+      options: ["primary", "secondary", "success"],
+    },
   },
   args: {
     // Use `fn` to spy on the onClick arg, which will appear in the actions panel once invoked: https://storybook.js.org/docs/essentials/actions#story-args
@@ -31,6 +34,13 @@ export const Primary: Story = {
 export const Secondary: Story = {
   args: {
     buttonType: "secondary",
+    label: "Button",
+  },
+};
+
+export const Success: Story = {
+  args: {
+    buttonType: "success",
     label: "Button",
   },
 };
