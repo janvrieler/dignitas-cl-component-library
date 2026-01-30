@@ -33,7 +33,7 @@ export default defineConfig({
         "": "./src/lib/index.ts",
         button: "./src/lib/button",
       },
-      name: "cl-component-lib",
+      name: "@dignitas/continuous-components",
       fileName: (_, entryName) => `src/lib/${entryName}/index.js`,
       formats: ["es"],
     },

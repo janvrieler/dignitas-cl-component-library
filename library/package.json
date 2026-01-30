@@ -1,5 +1,5 @@
 {
-  "name": "dignitas-cl-component-library",
+  "name": "@dignitas/continuous-components",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -16,8 +16,8 @@
       "types": "./dist/src/lib/index.d.ts"
     },
     "./button": {
-      "import": "./dist/lib/button/index.js",
-      "types": "./dist/lib/button/index.d.ts"
+      "import": "./dist/src/lib/button/index.js",
+      "types": "./dist/src/lib/button/index.d.ts"
     },
     "./theme.css": "./dist/theme.css"
   },
